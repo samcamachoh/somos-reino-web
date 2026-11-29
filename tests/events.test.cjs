@@ -108,3 +108,17 @@ test('other events stay on the upcoming list', () => {
   assert.match(indexHtml, /Reunión Empresarial/);
   assert.match(indexHtml, /Respuesta De Gracia/);
 });
+
+test('December 4 Reunión Empresarial is on both upcoming lists', () => {
+  const homeUpcoming = between(indexHtml, 'id="events-upcoming"', 'id="events-empty"');
+  const list = between(eventsHtml, 'id="events-upcoming"', 'id="events-empty"');
+  for (const html of [homeUpcoming, list]) {
+    const i = html.indexOf('data-end="2026-12-04"');
+    assert.notEqual(i, -1);
+    const row = html.slice(i, html.indexOf('</div>\n        </div>', i));
+    assert.match(row, />Reunión Empresarial</);
+    assert.match(row, /Viernes · 7:30 PM/);
+    assert.match(row, /data-en="Friday · 7:30 PM"/);
+  }
+  assert.match(list, /data-date="2026-12-04"/);
+});
