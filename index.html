@@ -1323,6 +1323,9 @@
     .event-flyer {
       display: block;
       grid-column: 1 / -1;
+    }
+    .event-flyer img {
+      display: block;
       width: 100%;
       height: auto;
       border-radius: 12px;
@@ -1375,6 +1378,8 @@
       transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
     a.event-tag:hover { background: var(--action); color: var(--white); transform: translateY(-1px); }
+    .event-tag.event-tag-blue { background: #086ac4; border-color: #086ac4; color: #fff; }
+    .event-tag.event-tag-blue:hover { background: #07559c; border-color: #07559c; color: #fff; }
     .event-tag-static { border-color: var(--rule); color: var(--muted); }
     .event-row-special {
       --card-pad: clamp(28px, 5vw, 64px);
@@ -2735,7 +2740,10 @@
       </div>
       <div class="events-list" id="events-upcoming" data-stagger>
         <div class="event-row reveal" data-end="2027-01-15">
-          <img class="event-flyer" src="la-imagen-de-dios.jpg" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720" loading="lazy">
+          <picture class="event-flyer">
+            <source media="(max-width: 600px)" srcset="la-imagen-de-dios-mobile.jpg" width="1023" height="1280">
+            <img src="la-imagen-de-dios.jpg" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720" loading="lazy">
+          </picture>
           <div class="event-date-box">
             <span class="event-date-num">15</span>
             <span class="event-date-month" data-en="JAN">ENE</span>
@@ -2744,7 +2752,7 @@
             <h3 class="event-title">La Imagen de Dios <span class="event-special-label event-special-inline" data-en="Special">Especial</span></h3>
             <p class="event-details" data-en="Friday · Men's Conference · 7:00 PM">Viernes · Conferencia de Hombres · 7:00 PM</p>
           </div>
-          <a class="event-tag" href="https://somosreino.churchtrac.com/connect?ei=EPTO1EI" target="_blank" rel="noopener" data-en="Register">Registrarse</a>
+          <a class="event-tag event-tag-blue" href="https://somosreino.churchtrac.com/connect?ei=EPTO1EI" target="_blank" rel="noopener" data-en="Register">Registrarse</a>
         </div>
 
         <div class="event-row-special reveal" data-end="2026-11-13">

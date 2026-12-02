@@ -295,13 +295,7 @@
       font-size: clamp(1.9rem, 5vw, 3.5rem);
     }
     .event-featured .event-details { margin: 0; color: #dee7fa; }
-    .event-featured .event-tag {
-      background: #8ae8ff;
-      border-color: #8ae8ff;
-      color: #0c1839;
-      padding: 12px 20px;
-    }
-    .event-featured .event-tag:hover { background: #fff; border-color: #fff; }
+    .event-featured .event-tag { padding: 12px 20px; }
     .event-featured .event-tag:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
     /* Recurring rows carry no date box — just title and schedule */
@@ -352,6 +346,8 @@
       transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
     a.event-tag:hover { background: var(--action); color: var(--white); transform: translateY(-1px); }
+    .event-tag.event-tag-blue { background: #086ac4; border-color: #086ac4; color: #fff; }
+    .event-tag.event-tag-blue:hover { background: #07559c; border-color: #07559c; color: #fff; }
     .event-tag-static { border-color: var(--rule); color: var(--muted); }
     .event-row-special {
       --card-pad: clamp(28px, 5vw, 64px);
@@ -785,14 +781,17 @@
       <h1 class="display rise" data-en="<span class='reg'>Events</span>"><span class="reg">Eventos</span></h1>
       <p class="events-lead rise rise-2" data-en="Save the date and join us for what’s happening next at Somos Reino." >Separa la fecha y acompáñanos en lo próximo de Somos Reino.</p>
       <article class="event-featured" aria-labelledby="featured-event-title" data-end="2027-01-15" data-date="2027-01-15">
-        <img src="la-imagen-de-dios.jpg" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720">
+        <picture>
+          <source media="(max-width: 600px)" srcset="la-imagen-de-dios-mobile.jpg" width="1023" height="1280">
+          <img src="la-imagen-de-dios.jpg" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720">
+        </picture>
         <div class="event-featured-body">
           <div>
             <p class="event-featured-label" data-en="Featured event">Evento destacado</p>
             <h2 class="event-title" id="featured-event-title">La Imagen de Dios</h2>
             <p class="event-details" data-en="Men's Conference · Friday, January 15, 2027 · 7:00 PM">Conferencia de Hombres · Viernes, 15 de enero de 2027 · 7:00 PM</p>
           </div>
-          <a class="event-tag event-tag-special" href="https://somosreino.churchtrac.com/connect?ei=EPTO1EI" target="_blank" rel="noopener" data-en="Register">Registrarse</a>
+          <a class="event-tag event-tag-special event-tag-blue" href="https://somosreino.churchtrac.com/connect?ei=EPTO1EI" target="_blank" rel="noopener" data-en="Register">Registrarse</a>
         </div>
       </article>
 
@@ -1053,12 +1052,16 @@
       const loc = () => (lang === 'en' ? 'en-US' : 'es-US');
 
       function events() {
-        return [...document.querySelectorAll('.event-featured[data-date], #events-list-view [data-date], #events-list-view [data-dow], #calendar-only-events [data-date]')].map(el => ({
-          date: el.dataset.date, dow: el.dataset.dow,
-          title: [...el.querySelector('.event-title').childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(),
-          details: el.querySelector('.event-details').textContent,
-          href: (el.querySelector('a.event-tag-special') || {}).href
-        }));
+        return [...document.querySelectorAll('.event-featured[data-date], #events-list-view [data-date], #events-list-view [data-dow], #calendar-only-events [data-date]')].map(el => {
+          const registration = el.querySelector('a.event-tag-special');
+          return {
+            date: el.dataset.date, dow: el.dataset.dow,
+            title: [...el.querySelector('.event-title').childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(),
+            details: el.querySelector('.event-details').textContent,
+            href: registration?.href,
+            blueRegistration: registration?.classList.contains('event-tag-blue')
+          };
+        });
       }
       const onDay = (evs, y, m, d) => {
         const key = iso(y, m, d), dow = dowNY(y, m, d);
@@ -1107,7 +1110,7 @@
           const p = document.createElement('p'); p.className = 'event-details'; p.textContent = e.details;
           info.append(t, p); row.appendChild(info);
           if (e.href) {
-            const a = document.createElement('a'); a.className = 'event-tag'; a.href = e.href; a.target = '_blank'; a.rel = 'noopener';
+            const a = document.createElement('a'); a.className = e.blueRegistration ? 'event-tag event-tag-blue' : 'event-tag'; a.href = e.href; a.target = '_blank'; a.rel = 'noopener';
             a.textContent = lang === 'en' ? 'Register' : 'Registrarse'; row.appendChild(a);
           }
           detail.appendChild(row);
