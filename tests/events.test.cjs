@@ -97,14 +97,23 @@ test('other events stay on the upcoming list', () => {
     'Gracias Por Servir',
     'Frutos',
     'Ensanchamiento 2027',
-    'La Imagen de Dios',
   ]) {
     assert.ok(list.includes(title), title);
   }
-  for (const date of ['2026-11-13', '2026-10-23', '2026-11-06', '2026-11-08', '2026-11-25', '2026-12-23', '2026-12-27', '2027-01-15']) {
+  for (const date of ['2026-11-13', '2026-10-23', '2026-11-06', '2026-11-08', '2026-11-25', '2026-12-23', '2026-12-27']) {
     assert.ok(list.includes(`data-date="${date}"`), date);
   }
   assert.match(between(eventsHtml, 'id="events-recurring"', '</main>'), /data-dow="1"/);
   assert.match(indexHtml, /Reunión Empresarial/);
   assert.match(indexHtml, /Respuesta De Gracia/);
+});
+
+test('La Imagen de Dios is featured above both Events views and appears on the calendar', () => {
+  const card = between(eventsHtml, '<article class="event-featured"', '</article>');
+  assert.match(card, /data-end="2027-01-15" data-date="2027-01-15"/);
+  assert.match(card, /src="la-imagen-de-dios.jpg"[\s\S]*<h2[^>]*>La Imagen de Dios/);
+  assert.match(card, /connect\?ei=EPTO1EI/);
+  assert.ok(eventsHtml.indexOf(card) < eventsHtml.indexOf('class="view-toggle'));
+  assert.doesNotMatch(between(eventsHtml, 'id="events-upcoming"', 'id="events-empty"'), /La Imagen de Dios/);
+  assert.match(eventsHtml, /querySelectorAll\('\.event-featured\[data-date\], #events-list-view/);
 });
