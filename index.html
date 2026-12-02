@@ -1319,6 +1319,14 @@
       transition: padding-left 0.35s var(--ease), background 0.3s ease;
     }
     .event-row:first-child { border-top: 1px solid var(--line); }
+
+    .event-flyer {
+      display: block;
+      grid-column: 1 / -1;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
     /* Recurring rows carry no date box — just title and schedule */
     .event-row.event-row-plain { grid-template-columns: 1fr; }
     .event-row-registration { margin-top: 24px; border-top: 1px solid var(--line); }
@@ -2726,6 +2734,19 @@
         </div>
       </div>
       <div class="events-list" id="events-upcoming" data-stagger>
+        <div class="event-row reveal" data-end="2027-01-15">
+          <img class="event-flyer" src="la-imagen-de-dios.jpg" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720" loading="lazy">
+          <div class="event-date-box">
+            <span class="event-date-num">15</span>
+            <span class="event-date-month" data-en="JAN">ENE</span>
+          </div>
+          <div class="event-info">
+            <h3 class="event-title">La Imagen de Dios <span class="event-special-label event-special-inline" data-en="Special">Especial</span></h3>
+            <p class="event-details" data-en="Friday · Men's Conference · 7:00 PM">Viernes · Conferencia de Hombres · 7:00 PM</p>
+          </div>
+          <a class="event-tag" href="https://somosreino.churchtrac.com/connect?ei=EPTO1EI" target="_blank" rel="noopener" data-en="Register">Registrarse</a>
+        </div>
+
         <div class="event-row-special reveal" data-end="2026-11-13">
           <img class="event-special-photo" src="respuesta-de-gracia.webp" alt="Jen Camacho, Joanirie Ferrer Font y Mariela Merced — Respuesta De Gracia" width="1024" height="768" loading="lazy">
           <div class="event-info">
@@ -2800,18 +2821,6 @@
             <h3 class="event-title">Ensanchamiento 2027 <span class="event-special-label event-special-inline" data-en="Special">Especial</span></h3>
             <p class="event-details" data-en="Sunday · Special Event · 11:00 AM">Domingo · Evento Especial · 11:00 AM</p>
           </div>
-        </div>
-
-        <div class="event-row reveal" data-end="2027-01-15">
-          <div class="event-date-box">
-            <span class="event-date-num">15</span>
-            <span class="event-date-month" data-en="JAN">ENE</span>
-          </div>
-          <div class="event-info">
-            <h3 class="event-title">La Imagen de Dios <span class="event-special-label event-special-inline" data-en="Special">Especial</span></h3>
-            <p class="event-details" data-en="Friday · Men's Conference · 7:00 PM">Viernes · Conferencia de Hombres · 7:00 PM</p>
-          </div>
-          <a class="event-tag" href="https://somosreino.churchtrac.com/connect?ei=EPTO1EI" target="_blank" rel="noopener" data-en="Register">Registrarse</a>
         </div>
       </div>
       <p class="section-lead" id="events-empty" style="display:none;" data-en="New events are coming soon — follow our WhatsApp channel to be the first to know.">Pronto anunciaremos nuevos eventos — sigue nuestro canal de WhatsApp para enterarte primero.</p>
