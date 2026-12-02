@@ -1319,6 +1319,14 @@
       transition: padding-left 0.35s var(--ease), background 0.3s ease;
     }
     .event-row:first-child { border-top: 1px solid var(--line); }
+
+    .event-flyer {
+      display: block;
+      grid-column: 1 / -1;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
     /* Recurring rows carry no date box — just title and schedule */
     .event-row.event-row-plain { grid-template-columns: 1fr; }
     .event-row-registration { margin-top: 24px; border-top: 1px solid var(--line); }
@@ -2803,6 +2811,7 @@
         </div>
 
         <div class="event-row reveal" data-end="2027-01-15">
+          <img class="event-flyer" src="la-imagen-de-dios.jpg" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720" loading="lazy">
           <div class="event-date-box">
             <span class="event-date-num">15</span>
             <span class="event-date-month" data-en="JAN">ENE</span>
