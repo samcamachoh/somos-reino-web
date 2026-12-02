@@ -2459,6 +2459,38 @@
       .podcast-link:hover { border-color: var(--ink); transform: translateX(4px); }
       .podcast-link:hover .podcast-go { color: var(--action); }
     }
+  
+    /* January conference: primary event announcement */
+    .event-row-special.conference-feature {
+      --rose-bg: #071c45;
+      --rose-ink: #f5faff;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: clamp(26px, 6vw, 64px);
+      background: linear-gradient(125deg, #071c45 0%, #103c77 75%, #125d8b 100%);
+    }
+    .conference-feature .event-info { padding: 0; }
+    .conference-feature .event-title { max-width: none; }
+    .conference-feature .event-tag-special {
+      margin: 8px 0 0;
+      background: #f5faff;
+      border-color: #f5faff;
+      color: #071c45;
+    }
+    .conference-feature a.event-tag-special:hover {
+      color: #f5faff;
+      border-color: #f5faff;
+    }
+    .conference-feature .event-details + .event-details { margin-top: 8px; }
+
+    .hero-slide-event.conference-hero {
+      --rose-bg: #e4f4ff;
+      --rose-ink: #082451;
+      background: linear-gradient(120deg, #e4f4ff, #a7d5f7);
+    }
+    .conference-hero .hero-slide-text { max-width: 720px; }
+
   </style>
   <script type="application/ld+json">
 {
@@ -2666,14 +2698,14 @@
       </div>
     </div>
 
-    <!-- Carousel slide 2: Respuesta De Gracia -->
-    <div class="hero-slide-event" id="hero-slide-event" aria-roledescription="slide" data-end="2026-11-13">
-      <img class="hero-slide-photo" src="respuesta-de-gracia.webp" alt="Jen Camacho, Joanirie Ferrer Font y Mariela Merced — Respuesta De Gracia" width="1024" height="768">
+    <!-- Carousel slide 2: featured conference -->
+    <div class="hero-slide-event conference-hero" id="hero-slide-event" aria-roledescription="slide" data-end="2027-01-15">
       <div class="container">
         <div class="hero-slide-text">
-          <h2 class="hero-title">Respuesta<br>De Gracia</h2>
-          <p class="hero-slide-details" data-en="Friday, November 13 · 7:00 PM">Viernes, 13 de noviembre · 7:00 PM</p>
-          <div><a class="hero-slide-btn" href="https://somosreino.churchtrac.com/connect?ei=ADCNQ99" target="_blank" rel="noopener" data-en="Register">Registrarse</a></div>
+          <p class="hero-eyebrow" data-en="Featured event · Men's Conference">Evento destacado · Conferencia de hombres</p>
+          <h2 class="hero-title">La Imagen<br>de Dios</h2>
+          <p class="hero-slide-details" data-en="Friday, January 15, 2027 · 7:00 PM · $20 per person">Viernes, 15 de enero de 2027 · 7:00 PM · $20 por persona</p>
+          <div><a class="hero-slide-btn" href="https://somosreino.churchtrac.com/connect?ei=EPTO1EI" target="_blank" rel="noopener" data-en="Register">Registrarse</a></div>
         </div>
       </div>
     </div>
@@ -2726,6 +2758,16 @@
         </div>
       </div>
       <div class="events-list" id="events-upcoming" data-stagger>
+        <div class="event-row-special conference-feature reveal" data-end="2027-01-15">
+          <div class="event-info">
+            <span class="event-special-label" data-en="Featured event">Evento destacado</span>
+            <h3 class="event-title">La Imagen de Dios</h3>
+            <p class="event-details" data-en="Men's Conference · Friday, January 15, 2027 · 7:00 PM">Conferencia de hombres · Viernes, 15 de enero de 2027 · 7:00 PM</p>
+            <p class="event-details" data-en="$20 per person">$20 por persona</p>
+          </div>
+          <a class="event-tag event-tag-special" href="https://somosreino.churchtrac.com/connect?ei=EPTO1EI" target="_blank" rel="noopener" data-en="Register">Registrarse</a>
+        </div>
+
         <div class="event-row-special reveal" data-end="2026-11-13">
           <img class="event-special-photo" src="respuesta-de-gracia.webp" alt="Jen Camacho, Joanirie Ferrer Font y Mariela Merced — Respuesta De Gracia" width="1024" height="768" loading="lazy">
           <div class="event-info">
@@ -2802,17 +2844,7 @@
           </div>
         </div>
 
-        <div class="event-row reveal" data-end="2027-01-15">
-          <div class="event-date-box">
-            <span class="event-date-num">15</span>
-            <span class="event-date-month" data-en="JAN">ENE</span>
-          </div>
-          <div class="event-info">
-            <h3 class="event-title">La Imagen de Dios <span class="event-special-label event-special-inline" data-en="Special">Especial</span></h3>
-            <p class="event-details" data-en="Friday · Men's Conference · 7:00 PM">Viernes · Conferencia de Hombres · 7:00 PM</p>
-          </div>
-          <a class="event-tag" href="https://somosreino.churchtrac.com/connect?ei=EPTO1EI" target="_blank" rel="noopener" data-en="Register">Registrarse</a>
-        </div>
+
       </div>
       <p class="section-lead" id="events-empty" style="display:none;" data-en="New events are coming soon — follow our WhatsApp channel to be the first to know.">Pronto anunciaremos nuevos eventos — sigue nuestro canal de WhatsApp para enterarte primero.</p>
 
