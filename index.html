@@ -2491,6 +2491,21 @@
     }
     .conference-hero .hero-slide-text { max-width: 720px; }
 
+  
+    .conference-feature .conference-artwork {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .conference-feature .event-tag-special { min-height: 48px; }
+    @media (max-width: 600px) {
+      .event-row-special.conference-feature { padding: 16px; }
+      .conference-feature .event-tag-special { width: 100%; justify-content: center; }
+    }
+
   </style>
   <script type="application/ld+json">
 {
@@ -2759,6 +2774,7 @@
       </div>
       <div class="events-list" id="events-upcoming" data-stagger>
         <div class="event-row-special conference-feature reveal" data-end="2027-01-15">
+          <img class="conference-artwork" src="/la-imagen-de-dios.webp" alt="La Imagen de Dios — conferencia de hombres, 15 de enero de 2027, 7 PM, $20 por persona" width="1536" height="864" loading="lazy">
           <div class="event-info">
             <span class="event-special-label" data-en="Featured event">Evento destacado</span>
             <h3 class="event-title">La Imagen de Dios</h3>
