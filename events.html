@@ -59,6 +59,8 @@
       --header-h:   72px;
       --orange-dark:#C05A55;
       --action-dark: var(--orange-dark);
+      --event-blue: #086ac4;
+      --featured-date-ink: var(--event-blue);
     }
 
     /* ── DARK MODE ── follows the device setting (prefers-color-scheme) */
@@ -74,6 +76,7 @@
         --muted:      #ABA59E;
         --line:       rgba(255,255,255,0.12);
         --rule:       rgba(255,255,255,0.18);
+        --featured-date-ink: #76baff;
       }
     }
 
@@ -214,6 +217,11 @@
     .cal-num { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; font-size: 0.95rem; font-weight: 600; }
     .cal-day.today .cal-num { box-shadow: inset 0 0 0 1.5px var(--action); }
     .cal-day.selected .cal-num { background: var(--ink); color: var(--surface); box-shadow: none; }
+    .cal-day.featured .cal-num { color: var(--featured-date-ink); font-weight: 800; }
+    .cal-day.featured.selected .cal-num {
+      background: var(--surface);
+      box-shadow: inset 0 0 0 2px var(--featured-date-ink);
+    }
     .cal-dots { display: flex; gap: 4px; height: 6px; }
     .cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-faint); }
     .cal-dot.dated { background: var(--action); }
@@ -346,7 +354,7 @@
       transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
     a.event-tag:hover { background: var(--action); color: var(--white); transform: translateY(-1px); }
-    .event-tag.event-tag-blue { background: #086ac4; border-color: #086ac4; color: #fff; }
+    .event-tag.event-tag-blue { background: var(--event-blue); border-color: var(--event-blue); color: #fff; }
     .event-tag.event-tag-blue:hover { background: #07559c; border-color: #07559c; color: #fff; }
     .event-tag-static { border-color: var(--rule); color: var(--muted); }
     .event-row-special {
@@ -1059,6 +1067,7 @@
             title: [...el.querySelector('.event-title').childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(),
             details: el.querySelector('.event-details').textContent,
             href: registration?.href,
+            featured: el.classList.contains('event-featured'),
             blueRegistration: registration?.classList.contains('event-tag-blue')
           };
         });
@@ -1085,6 +1094,7 @@
           const key = iso(vy, vm, d), list = onDay(evs, vy, vm, d);
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'cal-day' + (key === todayISO ? ' today' : '') + (key === selected ? ' selected' : '');
+          b.classList.toggle('featured', list.some(event => event.featured));
           b.dataset.date = key;
           b.setAttribute('aria-label', new Date(vy, vm, d).toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long' }) + (list.length ? ', ' + list.length : ''));
           b.setAttribute('aria-pressed', key === selected ? 'true' : 'false');
