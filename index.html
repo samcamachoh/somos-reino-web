@@ -7,6 +7,8 @@
   <meta name="description" content="Somos Reino es una iglesia bilingüe en Kissimmee, FL. Celebración los domingos a las 11:00 AM y formación los miércoles a las 7:30 PM. Hay un lugar para ti." />
   <link rel="stylesheet" href="/motion.css" />
   <script src="/motion.js"></script>
+  <link rel="stylesheet" href="/event-calendar.css">
+  <script src="/event-calendar.js"></script>
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#111111" />
   <link rel="canonical" href="https://somosreino.org/" />
@@ -2739,7 +2741,7 @@
         </div>
       </div>
       <div class="events-list" id="events-upcoming" data-stagger>
-        <div class="event-row reveal" data-end="2027-01-15">
+        <div class="event-row reveal" data-end="2027-01-15" data-start="19:00">
           <picture class="event-flyer">
             <source media="(max-width: 600px)" srcset="la-imagen-de-dios-mobile.jpg" width="1023" height="1280">
             <img src="la-imagen-de-dios.jpg" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720" loading="lazy">
@@ -2755,7 +2757,7 @@
           <a class="event-tag event-tag-blue" href="https://somosreino.churchtrac.com/connect?ei=EPTO1EI" target="_blank" rel="noopener" data-en="Register">Registrarse</a>
         </div>
 
-        <div class="event-row-special reveal" data-end="2026-11-13">
+        <div class="event-row-special reveal" data-end="2026-11-13" data-start="19:00">
           <img class="event-special-photo" src="respuesta-de-gracia.webp" alt="Jen Camacho, Joanirie Ferrer Font y Mariela Merced — Respuesta De Gracia" width="1024" height="768" loading="lazy">
           <div class="event-info">
             <span class="event-special-label" data-en="Special">Especial</span>
@@ -2765,7 +2767,7 @@
           <a class="event-tag event-tag-special" href="https://somosreino.churchtrac.com/connect?ei=ADCNQ99" target="_blank" rel="noopener" data-en="Register">Registrarse</a>
         </div>
 
-        <div class="event-row reveal" data-end="2026-10-23">
+        <div class="event-row reveal" data-end="2026-10-23" data-start="19:30">
           <div class="event-date-box">
             <span class="event-date-num">23</span>
             <span class="event-date-month">OCT</span>
@@ -2776,7 +2778,7 @@
           </div>
         </div>
 
-        <div class="event-row reveal" data-end="2026-11-06">
+        <div class="event-row reveal" data-end="2026-11-06" data-start="19:30">
           <div class="event-date-box">
             <span class="event-date-num">6</span>
             <span class="event-date-month">NOV</span>
@@ -2787,7 +2789,7 @@
           </div>
         </div>
 
-        <div class="event-row reveal" data-end="2026-11-08">
+        <div class="event-row reveal" data-end="2026-11-08" data-start="06:00" data-end-time="09:30">
           <div class="event-date-box">
             <span class="event-date-num">8</span>
             <span class="event-date-month">NOV</span>
@@ -2798,7 +2800,7 @@
           </div>
         </div>
 
-        <div class="event-row reveal" data-end="2026-11-25">
+        <div class="event-row reveal" data-end="2026-11-25" data-start="19:30">
           <div class="event-date-box">
             <span class="event-date-num">25</span>
             <span class="event-date-month">NOV</span>
@@ -2809,7 +2811,7 @@
           </div>
         </div>
 
-        <div class="event-row reveal" data-end="2026-12-23">
+        <div class="event-row reveal" data-end="2026-12-23" data-start="19:30">
           <div class="event-date-box">
             <span class="event-date-num">23</span>
             <span class="event-date-month" data-en="DEC">DIC</span>
@@ -2820,7 +2822,7 @@
           </div>
         </div>
 
-        <div class="event-row reveal" data-end="2026-12-27">
+        <div class="event-row reveal" data-end="2026-12-27" data-start="11:00">
           <div class="event-date-box">
             <span class="event-date-num">27</span>
             <span class="event-date-month" data-en="DEC">DIC</span>
@@ -2838,19 +2840,19 @@
         <p class="section-lead" data-en="Our regular gatherings — come any week.">Nuestros encuentros de cada semana — ven cuando quieras.</p>
       </div>
       <div class="events-list" id="events-recurring" data-stagger>
-        <div class="event-row event-row-plain reveal">
+        <div class="event-row event-row-plain reveal" data-dow="1" data-start="10:00" data-end-time="12:00">
           <div class="event-info">
             <h3 class="event-title">Somos Reino en Oración</h3>
             <p class="event-details" data-en="Every Monday · 10:00 AM – 12:00 PM">Todos los lunes · 10:00 AM – 12:00 PM</p>
           </div>
         </div>
-        <div class="event-row event-row-plain reveal">
+        <div class="event-row event-row-plain reveal" data-dow="3" data-start="19:30">
           <div class="event-info">
             <h3 class="event-title" data-en="Discipleship">Formación</h3>
             <p class="event-details" data-en="Every Wednesday · 7:30 PM">Todos los miércoles · 7:30 PM</p>
           </div>
         </div>
-        <div class="event-row event-row-plain reveal">
+        <div class="event-row event-row-plain reveal" data-dow="0" data-start="11:00">
           <div class="event-info">
             <h3 class="event-title" data-en="Celebration">Celebración</h3>
             <p class="event-details" data-en="Every Sunday · 11:00 AM">Todos los domingos · 11:00 AM</p>
