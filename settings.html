@@ -452,6 +452,14 @@
     .switch input:checked + .track::after { transform: translateX(20px); }
     .switch input:focus-visible + .track { outline: 2px solid var(--action); outline-offset: 3px; }
     .setting-note { margin-top: 14px; font-size: 0.82rem; color: var(--muted); }
+    /* ── SHORT SCREENS: iPhone Duo cover screen (466×678) and other short phones ──
+       A slimmer header leaves more of the screen for the page itself. */
+    @media (max-width: 900px) and (max-height: 740px) {
+      .site-header .container { min-height: 48px; }
+      .nav-logo img { width: 32px; height: 32px; }
+      .nav-tabs a { min-height: 46px; padding: 6px 2px; gap: 3px; }
+      .nav-tabs svg { width: 20px; height: 20px; }
+    }
   </style>
 </head>
 
