@@ -794,18 +794,19 @@
     }
 
 
-    /* ── HERO CAROUSEL: second slide (Respuesta De Gracia) ── */
+    /* ── HERO CAROUSEL: second slide (the featured event) ──
+       Rose by default; .hero-slide-night is the dark theme for a flyer on navy. */
     .hero-slide-event {
-      --rose-bg: #f4d0d2;
-      --rose-ink: #5b1724;
+      --slide-bg: #f4d0d2;
+      --slide-ink: #5b1724;
       position: absolute;
       inset: 0;
       z-index: 11;
       display: flex;
       align-items: center;
       overflow: hidden;
-      background: var(--rose-bg);
-      color: var(--rose-ink);
+      background: var(--slide-bg);
+      color: var(--slide-ink);
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.9s ease, visibility 0.9s;
@@ -830,18 +831,18 @@
     .hero-slide-event > .container { width: 100%; }
     .hero-slide-text { position: relative; z-index: 2; padding: 130px 0 80px; max-width: 520px; }
     .hero-slide-event .hero-eyebrow {
-      color: var(--rose-ink);
+      color: var(--slide-ink);
       opacity: 1;
       animation: none;
       margin-bottom: 18px;
     }
-    .hero-slide-event .hero-eyebrow::before { background: var(--rose-ink); opacity: 0.5; }
-    .hero-slide-event .hero-title { color: var(--rose-ink); margin-bottom: 18px; font-size: clamp(2.6rem, 5vw, 4.8rem); }
+    .hero-slide-event .hero-eyebrow::before { background: var(--slide-ink); opacity: 0.5; }
+    .hero-slide-event .hero-title { color: var(--slide-ink); margin-bottom: 18px; font-size: clamp(2.6rem, 5vw, 4.8rem); }
     .hero-slide-details {
       font-size: 1.15rem;
       font-weight: 500;
       line-height: 1.5;
-      color: var(--rose-ink);
+      color: var(--slide-ink);
       opacity: 0.85;
       margin-bottom: 32px;
     }
@@ -854,13 +855,47 @@
       font-weight: 700;
       padding: 16px 30px;
       border-radius: 100px;
-      border: 1px solid var(--rose-ink);
-      background: var(--rose-ink);
-      color: var(--rose-bg);
+      border: 1px solid var(--slide-ink);
+      background: var(--slide-ink);
+      color: var(--slide-bg);
       text-decoration: none;
       transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
-    .hero-slide-btn:hover { background: transparent; color: var(--rose-ink); transform: translateY(-1px); }
+    .hero-slide-btn:hover { background: transparent; color: var(--slide-ink); transform: translateY(-1px); }
+
+    /* Night theme: the flyer is a finished design, so it sits as a framed card
+       rather than a masked cut-out, on a navy that matches its background. */
+    .hero-slide-night {
+      --slide-bg: #071331;
+      --slide-ink: #fff;
+      background: radial-gradient(ellipse at 75% 40%, #12307a 0, #071331 60%);
+    }
+    .hero-slide-night .hero-slide-photo {
+      -webkit-mask-image: none;
+      mask-image: none;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .hero-slide-night .hero-title em { font-style: normal; color: #3fd0ff; }
+    .hero-slide-night .hero-slide-btn { background: #086ac4; border-color: #086ac4; color: #fff; }
+    .hero-slide-night .hero-slide-btn:hover { background: transparent; border-color: #fff; color: #fff; }
+    @media (min-width: 1001px) {
+      /* Bottom-aligned with the copy, which sits low in the frame like the first slide */
+      .hero-slide-night .hero-slide-photo { top: auto; bottom: 96px; margin: 0; right: 5vw; width: min(46%, 780px); max-height: calc(100% - 200px); object-fit: contain; }
+      .hero-slide-night .hero-slide-text { max-width: min(520px, 44%); }
+    }
+    @media (max-width: 1000px) {
+      .hero-slide-night .hero-slide-photo {
+        width: calc(100% - 40px);
+        max-width: 640px;
+        height: auto;
+        max-height: 40svh;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        margin: 72px auto 0;
+      }
+      .hero-slide-night .hero-slide-text { margin-top: 28px; }
+    }
 
     .hero-dots {
       position: absolute;
@@ -911,7 +946,7 @@
     #hero:hover .hero-dot.run span::before,
     #hero:focus-within .hero-dot.run span::before { animation-play-state: paused; }
     @keyframes dotFill { to { transform: scaleX(1); } }
-    #hero[data-slide="1"] .hero-dot { --dot: #5b1724; --dot-track: rgba(91,23,36,0.25); }
+    body.hero-light #hero[data-slide="1"] .hero-dot { --dot: #5b1724; --dot-track: rgba(91,23,36,0.25); }
 
     /* ── Slide transitions: staggered, direction-aware entrance ── */
     #hero { --off: 1; }
@@ -2681,14 +2716,15 @@
       </div>
     </div>
 
-    <!-- Carousel slide 2: Respuesta De Gracia -->
-    <div class="hero-slide-event" id="hero-slide-event" aria-roledescription="slide" data-end="2026-11-13">
-      <img class="hero-slide-photo" src="respuesta-de-gracia.webp" alt="Jen Camacho, Joanirie Ferrer Font y Mariela Merced — Respuesta De Gracia" width="1024" height="768">
+    <!-- Carousel slide 2: La Imagen de Dios -->
+    <div class="hero-slide-event hero-slide-night" id="hero-slide-event" aria-roledescription="slide" data-end="2027-01-15">
+      <img class="hero-slide-photo" src="la-imagen-de-dios.jpg" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720">
       <div class="container">
         <div class="hero-slide-text">
-          <h2 class="hero-title">Respuesta<br>De Gracia</h2>
-          <p class="hero-slide-details" data-en="Friday, November 13 · 7:00 PM">Viernes, 13 de noviembre · 7:00 PM</p>
-          <div><a class="hero-slide-btn" href="https://somosreino.churchtrac.com/connect?ei=ADCNQ99" target="_blank" rel="noopener" data-en="Register">Registrarse</a></div>
+          <span class="hero-eyebrow" data-en="Men's Conference">Conferencia de Hombres</span>
+          <h2 class="hero-title">La Imagen<br>de <em>Dios</em></h2>
+          <p class="hero-slide-details" data-en="Friday, January 15 · 7:00 PM · $20 per person">Viernes, 15 de enero · 7:00 PM · $20 por persona</p>
+          <div><a class="hero-slide-btn" href="https://somosreino.churchtrac.com/connect?ei=EPTO1EI" target="_blank" rel="noopener" data-en="Register">Registrarse</a></div>
         </div>
       </div>
     </div>
@@ -3273,7 +3309,8 @@
         hero.style.setProperty('--off', String(n === 1 ? dir : -dir));
         current = n;
         hero.dataset.slide = String(n);
-        document.body.classList.toggle('hero-light', n === 1);
+        // Only the rose theme is light; the nav stays white over a night slide
+        document.body.classList.toggle('hero-light', n === 1 && !hero.querySelector('.hero-slide-night'));
         dots.forEach((d, k) => d.setAttribute('aria-current', k === n ? 'true' : 'false'));
         restartFill();
       }
