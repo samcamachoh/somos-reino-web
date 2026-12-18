@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const eventsHtml = fs.readFileSync(path.join(root, 'events.html'), 'utf8');
 
-const NOV6_ROW_HOME = `        <div class="event-row reveal" data-end="2026-11-06">
+const NOV6_ROW_HOME = `        <div class="event-row reveal" data-end="2026-11-06" data-start="19:30">
           <div class="event-date-box">
             <span class="event-date-num">6</span>
             <span class="event-date-month">NOV</span>
@@ -18,7 +18,7 @@ const NOV6_ROW_HOME = `        <div class="event-row reveal" data-end="2026-11-0
           </div>
         </div>`;
 
-const NOV6_ROW_EVENTS = `        <div class="event-row" data-end="2026-11-06" data-date="2026-11-06">
+const NOV6_ROW_EVENTS = `        <div class="event-row" data-end="2026-11-06" data-date="2026-11-06" data-start="19:30">
           <div class="event-date-box">
             <span class="event-date-num">6</span>
             <span class="event-date-month">NOV</span>
