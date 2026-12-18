@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const eventsHtml = fs.readFileSync(path.join(root, 'events.html'), 'utf8');
 
-const NOV6_ROW_HOME = `        <div class="event-row reveal" data-end="2026-11-06">
+const NOV6_ROW_HOME = `        <div class="event-row reveal" data-end="2026-11-06" data-start="19:30">
           <div class="event-date-box">
             <span class="event-date-num">6</span>
             <span class="event-date-month">NOV</span>
@@ -18,7 +18,7 @@ const NOV6_ROW_HOME = `        <div class="event-row reveal" data-end="2026-11-0
           </div>
         </div>`;
 
-const NOV6_ROW_EVENTS = `        <div class="event-row" data-end="2026-11-06" data-date="2026-11-06">
+const NOV6_ROW_EVENTS = `        <div class="event-row" data-end="2026-11-06" data-date="2026-11-06" data-start="19:30">
           <div class="event-date-box">
             <span class="event-date-num">6</span>
             <span class="event-date-month">NOV</span>
@@ -116,4 +116,15 @@ test('La Imagen de Dios is featured above both Events views and appears on the c
   assert.ok(eventsHtml.indexOf(card) < eventsHtml.indexOf('class="view-toggle'));
   assert.doesNotMatch(between(eventsHtml, 'id="events-upcoming"', 'id="events-empty"'), /La Imagen de Dios/);
   assert.match(eventsHtml, /querySelectorAll\('\.event-featured\[data-date\], #events-list-view/);
+});
+
+test('La Imagen de Dios is the hero event slide until it ends', () => {
+  const slide = between(indexHtml, 'id="hero-slide-event"', 'id="hero-dots"');
+  assert.match(slide, /data-end="2027-01-15"/);
+  assert.match(slide, /src="la-imagen-de-dios.jpg"/);
+  assert.match(slide, /La Imagen<br>de <em>Dios<\/em>/);
+  assert.match(slide, /connect\?ei=EPTO1EI/);
+  assert.match(indexHtml, /class="hero-slide-event hero-slide-night"/);
+  // The rose nav styling is only for the light theme.
+  assert.match(indexHtml, /toggle\('hero-light', n === 1 && !hero\.querySelector\('\.hero-slide-night'\)\)/);
 });
