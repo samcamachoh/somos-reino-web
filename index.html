@@ -6,12 +6,16 @@
   <title>Somos Reino Church — Iglesia bilingüe en Kissimmee, FL</title>
   <meta name="description" content="Somos Reino es una iglesia bilingüe en Kissimmee, FL. Celebración los domingos a las 11:00 AM y formación los miércoles a las 7:30 PM. Hay un lugar para ti." />
   <link rel="stylesheet" href="/motion.css" />
+  <script src="/lang.js"></script>
   <script src="/motion.js"></script>
   <link rel="stylesheet" href="/event-calendar.css">
   <script src="/event-calendar.js" defer></script>
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#111111" />
   <link rel="canonical" href="https://www.somosreino.org/" />
+  <link rel="alternate" hreflang="es" href="https://www.somosreino.org/" />
+  <link rel="alternate" hreflang="en" href="https://www.somosreino.org/en" />
+  <link rel="alternate" hreflang="x-default" href="https://www.somosreino.org/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Somos Reino Church" />
   <meta property="og:title" content="Somos Reino Church — Iglesia bilingüe en Kissimmee, FL" />
@@ -2718,7 +2722,7 @@
 
     <!-- Carousel slide 2: La Imagen de Dios -->
     <div class="hero-slide-event hero-slide-night" id="hero-slide-event" aria-roledescription="slide" data-end="2027-01-15">
-      <img class="hero-slide-photo" src="la-imagen-de-dios.jpg" fetchpriority="low" decoding="async" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720">
+      <img class="hero-slide-photo" src="la-imagen-de-dios.jpg" fetchpriority="low" decoding="async" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." data-en-alt="With Apostle Luis Pérez and Pastor Erick Vargas. $20 per person." width="1280" height="720">
       <div class="container">
         <div class="hero-slide-text">
           <span class="hero-eyebrow" data-en="Men's Conference">Conferencia de Hombres</span>
@@ -2729,7 +2733,7 @@
       </div>
     </div>
 
-    <div class="hero-dots" id="hero-dots" role="group" aria-label="Hero slides">
+    <div class="hero-dots" id="hero-dots" role="group" aria-label="Destacados" data-en-label="Highlights">
       <button type="button" class="hero-dot" data-slide="0" aria-current="true" aria-label="Slide 1"><span></span></button>
       <button type="button" class="hero-dot" data-slide="1" aria-current="false" aria-label="Slide 2"><span></span></button>
     </div>
@@ -2780,7 +2784,7 @@
         <div class="event-row reveal" data-end="2027-01-15" data-start="19:00">
           <picture class="event-flyer">
             <source media="(max-width: 600px)" srcset="la-imagen-de-dios-mobile.jpg" width="1023" height="1280">
-            <img src="la-imagen-de-dios.jpg" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720" loading="lazy">
+            <img src="la-imagen-de-dios.jpg" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." data-en-alt="With Apostle Luis Pérez and Pastor Erick Vargas. $20 per person." width="1280" height="720" loading="lazy">
           </picture>
           <div class="event-date-box">
             <span class="event-date-num">15</span>
@@ -2794,7 +2798,7 @@
         </div>
 
         <div class="event-row-special reveal" data-end="2026-11-13" data-start="19:00">
-          <img class="event-special-photo" src="respuesta-de-gracia.webp" alt="Jen Camacho, Joanirie Ferrer Font y Mariela Merced — Respuesta De Gracia" width="1024" height="768" loading="lazy">
+          <img class="event-special-photo" src="respuesta-de-gracia.webp" alt="Jen Camacho, Joanirie Ferrer Font y Mariela Merced — Respuesta De Gracia" data-en-alt="Jen Camacho, Joanirie Ferrer Font and Mariela Merced — Respuesta De Gracia" width="1024" height="768" loading="lazy">
           <div class="event-info">
             <span class="event-special-label" data-en="Special">Especial</span>
             <h3 class="event-title">Respuesta De Gracia</h3>
@@ -2883,7 +2887,7 @@
 
         <div class="event-row reveal" data-end="2027-01-31" data-start="11:00">
           <picture class="event-flyer">
-            <img src="primicias.webp" alt="Primicias — Domingo 31 de enero, 11:00 a. m. · Apóstol Luis Pérez" width="1200" height="675" loading="lazy">
+            <img src="primicias.webp" alt="Primicias — Domingo 31 de enero, 11:00 a. m. · Apóstol Luis Pérez" data-en-alt="Primicias — Sunday, January 31, 11:00 AM · Apostle Luis Pérez" width="1200" height="675" loading="lazy">
           </picture>
           <div class="event-date-box">
             <span class="event-date-num">31</span>
@@ -2904,7 +2908,7 @@
       <div class="events-list" id="events-recurring" data-stagger>
         <div class="event-row event-row-plain reveal" data-dow="1" data-start="10:00" data-end-time="12:00">
           <div class="event-info">
-            <h3 class="event-title">Somos Reino en Oración</h3>
+            <h3 class="event-title" data-en="Somos Reino in Prayer">Somos Reino en Oración</h3>
             <p class="event-details" data-en="Every Monday · 10:00 AM – 12:00 PM">Todos los lunes · 10:00 AM – 12:00 PM</p>
           </div>
         </div>
@@ -2964,7 +2968,7 @@
 
   <!-- ── SERMONES ── -->
   <!-- ── VIDEO MODAL — inline sermon playback ── -->
-  <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Reproductor de sermón">
+  <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Reproductor de sermón" data-en-label="Sermon player">
     <div class="video-modal-backdrop" id="video-modal-backdrop"></div>
     <div class="video-modal-inner">
       <button class="video-modal-close" id="video-modal-close" type="button" aria-label="Cerrar video" data-en-label="Close video">&times;</button>
@@ -2990,7 +2994,7 @@
         </div>
 
         <div class="dar-right reveal reveal-delay-2">
-          <iframe loading="lazy" title="Dar en línea" src="https://somosreino.churchtrac.com/give/embed" style="border:none; width:100%; height:600px;" seamless></iframe>
+          <iframe loading="lazy" title="Dar en línea" data-en-title="Give online" src="https://somosreino.churchtrac.com/give/embed" style="border:none; width:100%; height:600px;" seamless></iframe>
         </div>
       </div>
     </div>
@@ -3151,9 +3155,8 @@
     }
 
     // ── LANGUAGE (EN/ES) ──
-    const LANG_KEY = 'somos-reino-lang';
-    let currentLang = 'es';
-    try { currentLang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'es'; } catch {}
+    // Each language has its own URL; see lang.js and scripts/build-en.cjs.
+    let currentLang = document.documentElement.lang === 'en' ? 'en' : 'es';
 
     // Shorthand for translating strings generated directly in JS
     function t(es, en) { return currentLang === 'en' ? en : es; }
@@ -3190,9 +3193,9 @@
 
     document.querySelectorAll('.lang-select').forEach(sel => {
       sel.addEventListener('change', () => {
-        const lang = sel.value;
-        try { localStorage.setItem(LANG_KEY, lang); } catch {}
-        applyLanguage(lang);
+        const next = sel.value;
+        sel.value = currentLang; // stays right if this page is restored by Back
+        SomosLang.go(next);
       });
     });
 

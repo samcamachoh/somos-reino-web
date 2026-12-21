@@ -25,6 +25,7 @@ test('every sitemap URL is an indexable page whose canonical matches', () => {
   const locs = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
   assert.ok(locs.length);
   for (const loc of locs) {
+    if (/\/en(\/|$)/.test(loc)) continue; // built pages: see en.test.cjs
     const html = read((loc.slice(HOST.length + 1) || 'index') + '.html');
     assert.ok(html.includes(`<link rel="canonical" href="${loc}" />`), loc);
     assert.doesNotMatch(html, /name="robots" content="noindex/, loc);

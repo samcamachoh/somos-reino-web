@@ -6,11 +6,15 @@
   <title>Petición de oración — Somos Reino Church, Kissimmee, FL</title>
   <meta name="description" content="Comparte tu petición de oración con Somos Reino, iglesia en Kissimmee, FL. Nuestro equipo la recibirá con cuidado y estaremos orando por ti." />
   <link rel="stylesheet" href="/motion.css" />
+  <script src="/lang.js"></script>
   <script src="/motion.js"></script>
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#181614" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://www.somosreino.org/prayer" />
+  <link rel="alternate" hreflang="es" href="https://www.somosreino.org/prayer" />
+  <link rel="alternate" hreflang="en" href="https://www.somosreino.org/en/prayer" />
+  <link rel="alternate" hreflang="x-default" href="https://www.somosreino.org/prayer" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Somos Reino Church" />
   <meta property="og:title" content="Petición de oración — Somos Reino Church, Kissimmee, FL" />
@@ -647,10 +651,8 @@
   </footer>
 
   <script>
-    // Same language switch as the home page; the choice is shared between pages.
-    const LANG_KEY = 'somos-reino-lang';
-    let lang = 'es';
-    try { lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'es'; } catch {}
+    // Each language has its own URL; see lang.js and scripts/build-en.cjs.
+    let lang = document.documentElement.lang === 'en' ? 'en' : 'es';
 
     function applyLanguage(next) {
       lang = next;
@@ -667,8 +669,9 @@
       document.querySelectorAll('.yr').forEach(el => { el.textContent = new Date().getFullYear(); });
     }
     document.querySelectorAll('.lang-select').forEach(sel => sel.addEventListener('change', () => {
-      try { localStorage.setItem(LANG_KEY, sel.value); } catch {}
-      applyLanguage(sel.value);
+      const next = sel.value;
+      sel.value = lang; // stays right if this page is restored by Back
+      SomosLang.go(next);
     }));
 
     // ── HAMBURGER MENU ──

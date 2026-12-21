@@ -23,6 +23,16 @@
 - [Give](https://www.somosreino.org/give): online giving
 - [Prayer request](https://www.somosreino.org/prayer): share a prayer request with the church
 
+## Pages in English
+
+- [Home](https://www.somosreino.org/en)
+- [About us](https://www.somosreino.org/en/about)
+- [New here](https://www.somosreino.org/en/welcome)
+- [Events](https://www.somosreino.org/en/events)
+- [Sermons](https://www.somosreino.org/en/sermons)
+- [Give](https://www.somosreino.org/en/give)
+- [Prayer request](https://www.somosreino.org/en/prayer)
+
 ## Elsewhere
 
 - [YouTube](https://youtube.com/@somosreinofl)
