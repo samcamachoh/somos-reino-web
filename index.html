@@ -8,21 +8,21 @@
   <link rel="stylesheet" href="/motion.css" />
   <script src="/motion.js"></script>
   <link rel="stylesheet" href="/event-calendar.css">
-  <script src="/event-calendar.js"></script>
+  <script src="/event-calendar.js" defer></script>
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#111111" />
-  <link rel="canonical" href="https://somosreino.org/" />
+  <link rel="canonical" href="https://www.somosreino.org/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Somos Reino Church" />
   <meta property="og:title" content="Somos Reino Church — Iglesia bilingüe en Kissimmee, FL" />
   <meta property="og:description" content="Una iglesia bilingüe en Kissimmee, FL. Celebración los domingos a las 11:00 AM, formación los miércoles a las 7:30 PM." />
-  <meta property="og:url" content="https://somosreino.org/" />
-  <meta property="og:image" content="https://somosreino.org/og-image.jpg" />
+  <meta property="og:url" content="https://www.somosreino.org/" />
+  <meta property="og:image" content="https://www.somosreino.org/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Alabanza en Somos Reino" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://somosreino.org/og-image.jpg" />
+  <meta name="twitter:image" content="https://www.somosreino.org/og-image.jpg" />
   <meta property="og:locale" content="es_US" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:title" content="Somos Reino Church — Iglesia bilingüe en Kissimmee, FL" />
@@ -2515,17 +2515,17 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Church",
-      "@id": "https://somosreino.org/#church",
+      "@type": ["Church", "Organization"],
+      "@id": "https://www.somosreino.org/#church",
       "name": "Somos Reino Church",
       "alternateName": [
         "Somos Reino",
         "Iglesia Somos Reino"
       ],
-      "url": "https://somosreino.org/",
-      "logo": "https://somosreino.org/logo.png",
-      "image": "https://somosreino.org/og-image.jpg",
-      "description": "Somos Reino es una iglesia bilingüe (español e inglés) en Kissimmee, Florida: adoración real, relaciones profundas y una ciudad transformada por el Reino de Dios.",
+      "url": "https://www.somosreino.org/",
+      "logo": "https://www.somosreino.org/logo.png",
+      "image": "https://www.somosreino.org/og-image.jpg",
+      "description": "Somos Reino es una iglesia bilingüe (español e inglés) en Kissimmee, Florida: adoración real, relaciones profundas y una ciudad transformada por el Reino de Dios. Celebración los domingos a las 11:00 AM y formación los miércoles a las 7:30 PM.",
       "email": "hola@somosreino.org",
       "address": {
         "@type": "PostalAddress",
@@ -2536,7 +2536,7 @@
         "addressCountry": "US"
       },
       "hasMap": "https://www.google.com/maps/search/?api=1&query=2824+Michigan+Ave+Unit+F+Kissimmee+FL+34744",
-      "availableLanguage": [
+      "knowsLanguage": [
         "es",
         "en"
       ],
@@ -2570,15 +2570,15 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://somosreino.org/#website",
-      "url": "https://somosreino.org/",
+      "@id": "https://www.somosreino.org/#website",
+      "url": "https://www.somosreino.org/",
       "name": "Somos Reino Church",
       "inLanguage": [
         "es",
         "en"
       ],
       "publisher": {
-        "@id": "https://somosreino.org/#church"
+        "@id": "https://www.somosreino.org/#church"
       }
     }
   ]
@@ -2718,7 +2718,7 @@
 
     <!-- Carousel slide 2: La Imagen de Dios -->
     <div class="hero-slide-event hero-slide-night" id="hero-slide-event" aria-roledescription="slide" data-end="2027-01-15">
-      <img class="hero-slide-photo" src="la-imagen-de-dios.jpg" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720">
+      <img class="hero-slide-photo" src="la-imagen-de-dios.jpg" fetchpriority="low" decoding="async" alt="Con el apóstol Luis Pérez y el pastor Erick Vargas. Entrada de $20 por persona." width="1280" height="720">
       <div class="container">
         <div class="hero-slide-text">
           <span class="hero-eyebrow" data-en="Men's Conference">Conferencia de Hombres</span>
@@ -3049,7 +3049,7 @@
           </div>
           <div class="info-block reveal">
             <span class="info-block-label" data-en="Email Us">Escríbenos</span>
-            <div class="info-block-value">hola@somosreino.org</div>
+            <div class="info-block-value"><a href="mailto:hola@somosreino.org" style="color:inherit;">hola@somosreino.org</a></div>
             <div class="info-block-sub" data-en="A real person answers, within 24 hours">Te responde una persona real, en menos de 24 horas</div>
           </div>
           <div class="info-block reveal">

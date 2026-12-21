@@ -1,4 +1,4 @@
-# Somos Reino Church — https://somosreino.org
+# Somos Reino Church — https://www.somosreino.org
 # Everyone is welcome to crawl the public site, including search and AI crawlers.
 
 User-agent: *
@@ -25,4 +25,4 @@ Allow: /
 Disallow: /api/
 Disallow: /d/
 
-Sitemap: https://somosreino.org/sitemap.xml
+Sitemap: https://www.somosreino.org/sitemap.xml

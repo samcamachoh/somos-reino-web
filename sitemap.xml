@@ -1,38 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://somosreino.org/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://www.somosreino.org/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://somosreino.org/about</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://www.somosreino.org/about</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://somosreino.org/events</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://www.somosreino.org/welcome</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.somosreino.org/events</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://somosreino.org/sermons</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://www.somosreino.org/sermons</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://somosreino.org/give</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://www.somosreino.org/give</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://somosreino.org/prayer</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://www.somosreino.org/prayer</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

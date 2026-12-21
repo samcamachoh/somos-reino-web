@@ -15,12 +15,13 @@
 
 ## Pages
 
-- [Home](https://somosreino.org/): service times, location, what to expect, latest sermons and upcoming events
-- [About us](https://somosreino.org/about): mission, values and how the church gathers
-- [Events](https://somosreino.org/events): upcoming special events and weekly gatherings
-- [Sermons](https://somosreino.org/sermons): recent messages, also on YouTube
-- [Give](https://somosreino.org/give): online giving
-- [Prayer request](https://somosreino.org/prayer): share a prayer request with the church
+- [Home](https://www.somosreino.org/): service times, location, what to expect, latest sermons and upcoming events
+- [About us](https://www.somosreino.org/about): mission, values and how the church gathers
+- [New here](https://www.somosreino.org/welcome): tell us you are coming, or that you just visited
+- [Events](https://www.somosreino.org/events): upcoming special events and weekly gatherings
+- [Sermons](https://www.somosreino.org/sermons): recent messages, also on YouTube
+- [Give](https://www.somosreino.org/give): online giving
+- [Prayer request](https://www.somosreino.org/prayer): share a prayer request with the church
 
 ## Elsewhere
 
