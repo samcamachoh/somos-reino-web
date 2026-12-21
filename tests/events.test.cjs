@@ -128,3 +128,16 @@ test('La Imagen de Dios is the hero event slide until it ends', () => {
   // The rose nav styling is only for the light theme.
   assert.match(indexHtml, /toggle\('hero-light', n === 1 && !hero\.querySelector\('\.hero-slide-night'\)\)/);
 });
+
+
+test('Primicias is listed on both pages with the flyer, date and bilingual guest details', () => {
+  for (const html of [indexHtml, eventsHtml]) {
+    const list = between(html, 'id="events-upcoming"', 'id="events-empty"');
+    assert.match(list, /data-end="2027-01-31"[^>]*data-start="11:00"/);
+    assert.match(list, /src="primicias.webp"/);
+    assert.match(list, /Invitado especial: Apóstol Luis Pérez/);
+    assert.match(list, /Special guest: Apostle Luis Pérez/);
+  }
+  assert.match(eventsHtml, /data-end="2027-01-31" data-date="2027-01-31"/);
+  assert.ok(fs.existsSync(path.join(root, 'primicias.webp')));
+});
