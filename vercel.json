@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node scripts/build-en.cjs",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "headers": [
     {
@@ -22,12 +24,15 @@
       ]
     }
   ],
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
       "has": [{ "type": "host", "value": "(welcome|visit)\\..*" }],
-      "destination": "/welcome"
-    },
+      "destination": "https://www.somosreino.org/welcome",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
     { "source": "/d/:key", "destination": "/dashboard" }
   ]
 }

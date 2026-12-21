@@ -43,8 +43,9 @@ function parseEntry(entry) {
     title: title ? decodeEntities(title) : 'Sermón',
     url: `https://www.youtube.com/watch?v=${videoId}`,
     thumbnail: thumbnail || `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
-    date: publishedDate
-      ? publishedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    published: publishedDate && !isNaN(publishedDate) ? publishedDate.toISOString() : '',
+    date: publishedDate && !isNaN(publishedDate)
+      ? publishedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' })
       : '',
   };
 }

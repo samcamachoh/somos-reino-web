@@ -6,26 +6,30 @@
   <title>Dar en línea — Somos Reino Church, Kissimmee, FL</title>
   <meta name="description" content="Dar es un acto de fe. Tu generosidad mantiene el evangelio en movimiento en Kissimmee, FL. Da en línea de forma segura a Somos Reino." />
   <link rel="stylesheet" href="/motion.css" />
+  <script src="/lang.js"></script>
   <script src="/motion.js"></script>
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#181614" media="(prefers-color-scheme: dark)" />
-  <link rel="canonical" href="https://somosreino.org/give" />
+  <link rel="canonical" href="https://www.somosreino.org/give" />
+  <link rel="alternate" hreflang="es" href="https://www.somosreino.org/give" />
+  <link rel="alternate" hreflang="en" href="https://www.somosreino.org/en/give" />
+  <link rel="alternate" hreflang="x-default" href="https://www.somosreino.org/give" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Somos Reino Church" />
   <meta property="og:title" content="Dar en línea — Somos Reino Church, Kissimmee, FL" />
   <meta property="og:description" content="Dar es un acto de fe. Tu generosidad mantiene el evangelio en movimiento en Kissimmee, FL. Da en línea de forma segura a Somos Reino." />
-  <meta property="og:url" content="https://somosreino.org/give" />
+  <meta property="og:url" content="https://www.somosreino.org/give" />
   <meta property="og:locale" content="es_US" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:image" content="https://somosreino.org/og-image.jpg" />
+  <meta property="og:image" content="https://www.somosreino.org/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Alabanza en Somos Reino" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dar en línea — Somos Reino Church, Kissimmee, FL" />
   <meta name="twitter:description" content="Dar es un acto de fe. Tu generosidad mantiene el evangelio en movimiento en Kissimmee, FL. Da en línea de forma segura a Somos Reino." />
-  <meta name="twitter:image" content="https://somosreino.org/og-image.jpg" />
+  <meta name="twitter:image" content="https://www.somosreino.org/og-image.jpg" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
@@ -434,16 +438,16 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://somosreino.org/give#webpage",
-      "url": "https://somosreino.org/give",
+      "@id": "https://www.somosreino.org/give#webpage",
+      "url": "https://www.somosreino.org/give",
       "name": "Dar en línea — Somos Reino Church, Kissimmee, FL",
       "description": "Dar es un acto de fe. Tu generosidad mantiene el evangelio en movimiento en Kissimmee, FL. Da en línea de forma segura a Somos Reino.",
       "inLanguage": "es",
       "isPartOf": {
-        "@id": "https://somosreino.org/#website"
+        "@id": "https://www.somosreino.org/#website"
       },
       "about": {
-        "@id": "https://somosreino.org/#church"
+        "@id": "https://www.somosreino.org/#church"
       }
     },
     {
@@ -453,13 +457,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Inicio",
-          "item": "https://somosreino.org/"
+          "item": "https://www.somosreino.org/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Dar",
-          "item": "https://somosreino.org/give"
+          "item": "https://www.somosreino.org/give"
         }
       ]
     }
@@ -608,10 +612,8 @@
   </footer>
 
   <script>
-    // Same language switch as the home page; the choice is shared between pages.
-    const LANG_KEY = 'somos-reino-lang';
-    let lang = 'es';
-    try { lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'es'; } catch {}
+    // Each language has its own URL; see lang.js and scripts/build-en.cjs.
+    let lang = document.documentElement.lang === 'en' ? 'en' : 'es';
 
     function applyLanguage(next) {
       lang = next;
@@ -633,8 +635,9 @@
       document.querySelectorAll('.yr').forEach(el => { el.textContent = new Date().getFullYear(); });
     }
     document.querySelectorAll('.lang-select').forEach(sel => sel.addEventListener('change', () => {
-      try { localStorage.setItem(LANG_KEY, sel.value); } catch {}
-      applyLanguage(sel.value);
+      const next = sel.value;
+      sel.value = lang; // stays right if this page is restored by Back
+      SomosLang.go(next);
     }));
 
     // ── HAMBURGER MENU ──
