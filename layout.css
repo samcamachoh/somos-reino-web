@@ -1,0 +1,260 @@
+/* Layout for short and folding screens, including iPhone Duo.
+   Safari 27.1 viewports run from 382×368 to 951×902. These rules stay
+   width- and height-based so every phone in that range gets them. */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --chrome-top: 122px;
+}
+
+.skip-link {
+  top: max(8px, var(--safe-top));
+  left: max(8px, var(--safe-left));
+}
+
+#nav,
+header.site-header {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.menu-panel {
+  padding-top: max(20px, var(--safe-top));
+  padding-right: max(28px, var(--safe-right));
+  padding-bottom: max(28px, var(--safe-bottom));
+  padding-left: max(28px, var(--safe-left));
+  max-height: 100dvh;
+}
+
+footer {
+  padding-bottom: max(32px, calc(20px + var(--safe-bottom)));
+}
+
+.video-modal {
+  padding-top: max(24px, var(--safe-top));
+  padding-right: max(16px, var(--safe-right));
+  padding-bottom: max(24px, var(--safe-bottom));
+  padding-left: max(16px, var(--safe-left));
+}
+
+.container {
+  padding-left: max(48px, var(--safe-left));
+  padding-right: max(48px, var(--safe-right));
+}
+
+@media (max-width: 900px) {
+  .container {
+    padding-left: max(24px, var(--safe-left));
+    padding-right: max(24px, var(--safe-right));
+  }
+
+  /* Seven section tabs share the row, so Podcast and Prayer stay visible
+     on the closed Duo display and in a split window. */
+  .nav-tabs a {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  .nav-tabs svg { flex: none; }
+  .nav-tabs a span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  body:has(> #nav) {
+    padding-top: calc(var(--chrome-top) + var(--safe-top));
+  }
+
+  #nav {
+    padding-top: var(--safe-top);
+  }
+
+  #hero {
+    min-height: calc(100svh - var(--chrome-top) - var(--safe-top));
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-left: max(20px, var(--safe-left));
+    padding-right: max(20px, var(--safe-right));
+  }
+}
+
+@media (max-width: 430px) {
+  .nav-tabs a {
+    font-size: 0.58rem;
+    letter-spacing: 0.01em;
+    gap: 3px;
+  }
+  .nav-tabs svg { width: 20px; height: 20px; flex: none; }
+}
+
+/* Short screens: closed Duo landscape is 368px tall, and the open
+   landscape display is 585px. Keep the first screen's actions in view. */
+@media (max-height: 700px) {
+  :root { --chrome-top: 104px; }
+
+  .hero-content { padding-top: 16px; padding-bottom: 22px; }
+  .hero-title { font-size: clamp(1.9rem, 6.4vh, 3.2rem); margin-bottom: 12px; }
+  .hero-body { font-size: 0.95rem; line-height: 1.4; }
+  .hero-actions { gap: 8px; }
+  .hero-sermon-link,
+  .hero-actions .btn-primary { padding-top: 11px; padding-bottom: 11px; }
+
+  .hero-slide-btn { padding: 12px 22px; }
+
+  body:not(:has(#hero)) main { padding-top: 28px; }
+
+  .menu-head { margin-bottom: 14px; }
+  .menu-links a { padding-top: 6px; padding-bottom: 6px; }
+  .menu-foot { padding-top: 16px; }
+}
+
+/* Open Duo portrait is wide enough that the 16:9 flyer grows to about
+   40svh and pushes the register button into the carousel dots. */
+@media (max-width: 900px) and (min-width: 431px) and (max-height: 920px) {
+  .hero-slide-photo,
+  .hero-slide-night .hero-slide-photo {
+    height: auto;
+    max-height: 28svh;
+    width: auto;
+    max-width: calc(100% - 40px);
+    margin-top: 12px;
+  }
+  .hero-slide-event .hero-title {
+    font-size: clamp(2.1rem, 7vw, 3.2rem);
+    margin-bottom: 10px;
+  }
+  .hero-slide-text { margin-top: 4px; padding-bottom: 52px; }
+  .hero-slide-details { margin-bottom: 14px; }
+  .hero-slide-event .hero-eyebrow { margin-bottom: 8px; }
+}
+
+@media (max-width: 900px) and (max-height: 700px) {
+  #nav .container { padding-top: 8px; padding-bottom: 6px; }
+  .nav-tabs a { min-height: 48px; padding-top: 6px; padding-bottom: 5px; }
+  .site-header .container { min-height: 52px; }
+
+  .hero-slide-photo,
+  .hero-slide-night .hero-slide-photo {
+    margin-top: 8px;
+    max-height: 24svh;
+    width: auto;
+    max-width: calc(100% - 40px);
+  }
+  .hero-slide-text { padding-bottom: 44px; margin-top: -8px; }
+  .hero-slide-event .hero-title { font-size: clamp(1.7rem, 5.6vh, 2.6rem); margin-bottom: 8px; }
+  .hero-slide-details { margin-bottom: 10px; font-size: 0.9rem; }
+  .hero-slide-event .hero-eyebrow { margin-bottom: 8px; }
+}
+
+@media (max-height: 430px) {
+  :root { --chrome-top: 88px; }
+
+  .hero-body { display: none; }
+  .hero-eyebrow { display: none; }
+  .hero-title { font-size: clamp(1.55rem, 7vh, 2rem); margin-bottom: 10px; }
+  .hero-content { padding-top: 8px; padding-bottom: 10px; }
+  .hero-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .hero-actions a { width: auto; }
+
+  .hero-dots { bottom: 8px; }
+}
+
+@media (max-width: 900px) and (max-height: 430px) {
+  #nav .container { padding-top: 4px; padding-bottom: 4px; }
+  .nav-logo img { width: 32px !important; height: 32px !important; }
+  .nav-menu-btn, .nav-profile { width: 36px; height: 36px; }
+  .nav-tabs a { min-height: 40px; padding-top: 4px; padding-bottom: 4px; }
+  .nav-tabs svg { flex: none; }
+
+  .hero-slide-night .hero-slide-photo,
+  .hero-slide-photo { max-height: 22svh; margin-top: 4px; }
+  .hero-slide-text { margin-top: -8px; padding-bottom: 36px; }
+}
+
+/* Icon-only tabs only when the short screen is also narrow. */
+@media (max-width: 430px) and (max-height: 430px) {
+  .nav-tabs a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* Wide, short canvas: keep the event flyer beside the copy so the
+   register button stays on the first screen and clear of the headline. */
+@media (min-width: 901px) and (max-height: 700px) {
+  #hero .hero-slide-event {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  #hero .hero-slide-event > .container {
+    display: block;
+    flex: none;
+    width: calc(100% - min(42%, 340px) - 56px);
+    max-width: none;
+    margin-left: 0;
+    margin-right: auto;
+  }
+  #hero .hero-slide-photo,
+  #hero .hero-slide-night .hero-slide-photo {
+    position: absolute;
+    order: 0;
+    right: 24px;
+    top: 28px;
+    bottom: 48px;
+    margin: auto 0;
+    width: min(42%, 340px);
+    max-width: none;
+    height: auto;
+    max-height: calc(100% - 76px);
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+  #hero .hero-slide-text {
+    display: block;
+    margin-top: 0;
+    padding: 0 0 28px;
+    max-width: none;
+  }
+  #hero .hero-slide-event .hero-title {
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    margin-bottom: 10px;
+  }
+  #hero .hero-slide-details { margin-bottom: 16px; font-size: 0.95rem; }
+}
+
+/* Open Duo landscape is 951px wide, so the desktop sidebar appears.
+   The remaining column is too narrow for the wide two- and three-column grids. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  :root { --sidebar-w: 240px; }
+
+  .give-inner { grid-template-columns: 1fr; gap: 36px; }
+  .sermons-grid { grid-template-columns: 1fr 1fr; }
+  .visit-grid { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .visit-item:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .dar-inner,
+  .contacto-inner,
+  #esencial .container > div { grid-template-columns: 1fr; gap: 32px; }
+  .hero-title { font-size: clamp(2.4rem, 5.2vw, 3.6rem); }
+}
+
+@media (min-width: 901px) {
+  body { padding-left: calc(var(--sidebar-w, 280px) + var(--safe-left)); }
+  body .menu-panel {
+    width: calc(var(--sidebar-w, 280px) + var(--safe-left));
+    padding-bottom: max(20px, var(--safe-bottom));
+  }
+}

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Somos Reino Church — Iglesia bilingüe en Kissimmee, FL</title>
   <meta name="description" content="Somos Reino es una iglesia bilingüe en Kissimmee, FL. Celebración los domingos a las 11:00 AM y formación los miércoles a las 7:30 PM. Hay un lugar para ti." />
   <link rel="stylesheet" href="/motion.css" />
@@ -2134,7 +2134,7 @@
       /* The hero begins below the fixed header instead of sliding under it,
          so the photo is never clipped and the content centres in what's visible. */
       body { padding-top: 122px; }
-      #hero { min-height: max(calc(100svh - 122px), 620px); }
+      #hero { min-height: calc(100svh - 122px); }
       .hero-content { padding: 40px 0 84px; }
       #nav .container { padding-top: 12px; padding-bottom: 10px; }
       #nav.nav-hidden { transform: translateY(calc(-1 * var(--nav-top-h))); }
@@ -2213,7 +2213,7 @@
     }
     @media (max-width: 900px) {
       .hero-slide-photo { margin-top: 8px; }
-      #hero { min-height: max(calc(100svh - 122px), 640px); }
+      #hero { min-height: calc(100svh - 122px); }
     }
 
     /* ── CAROUSEL DOTS: small, close together, easy to ignore ──
@@ -2510,6 +2510,7 @@
       .podcast-link:hover .podcast-go { color: var(--action); }
     }
   </style>
+  <link rel="stylesheet" href="/layout.css" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="referrer" content="no-referrer" />
   <title>Guest Dashboard — Somos Reino</title>
@@ -14,7 +14,7 @@
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root { --black:#111; --white:#fff; --cream:#F6F4F1; --orange:#F7746D; --text:#171412; --muted:#6E6862; --line:#E2DED9; --surface:#fff; --subtle:#FBFAF8; --tag-bg:#FDE3E1; --tag-ink:#8A2A24; }
-    body { font-family:'Inter',sans-serif; background:var(--cream); color:var(--text); }
+    body { font-family:'Inter',sans-serif; background:var(--cream); color:var(--text); padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
     .header { background:var(--black); padding:22px 0; }
     .header .inner, main { max-width:1100px; margin:0 auto; padding:0 24px; }
     .header .inner { display:flex; align-items:center; justify-content:space-between; gap:16px; }
@@ -52,6 +52,7 @@
       .error { color:#FF8A80; }
     }
   </style>
+  <link rel="stylesheet" href="/layout.css" />
 </head>
 <body>
   <header class="header">
