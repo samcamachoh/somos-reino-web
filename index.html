@@ -3308,6 +3308,9 @@
           document.body.classList.remove('hero-light');
           hero.classList.add('hero-live');
         };
+        window.resumeHeroCarousel = function() {
+          hero.classList.remove('hero-live');
+        };
         return;
       }
 
@@ -3364,6 +3367,10 @@
         hero.classList.add('hero-live');
         restartFill();
       };
+      window.resumeHeroCarousel = function() {
+        hero.classList.remove('hero-live');
+        restartFill();
+      };
       restartFill();
     })();
 
@@ -3414,6 +3421,7 @@
     let ytPlayer = null;
     let ytApiReady = false;
     let pendingLiveVideoId = null;
+    let activeLiveVideoId = null;
 
     function extractYouTubeId(url) {
       if (!url) return null;
@@ -3464,7 +3472,9 @@
     }
 
     function startHeroLiveVideo(videoId) {
+      if (activeLiveVideoId === videoId && ytPlayer) return;
       pendingLiveVideoId = videoId;
+      activeLiveVideoId = videoId;
       // If the IFrame API was already loaded (cached script / prior visit),
       // onYouTubeIframeAPIReady will not fire again — start immediately.
       if (window.YT && typeof window.YT.Player === 'function') {
@@ -3483,6 +3493,41 @@
         tag.async = true;
         document.head.appendChild(tag);
       }
+    }
+
+    function stopHeroLiveVideo() {
+      pendingLiveVideoId = null;
+      activeLiveVideoId = null;
+      if (ytPlayer && typeof ytPlayer.destroy === 'function') {
+        try { ytPlayer.destroy(); } catch (e) {}
+      }
+      ytPlayer = null;
+
+      const wrap = document.getElementById('hero-video-wrap');
+      if (wrap) {
+        wrap.classList.remove('visible');
+        wrap.style.display = 'none';
+        wrap.innerHTML = '<div id="hero-yt-player"></div>';
+      }
+      const unmute = document.getElementById('hero-unmute-btn');
+      if (unmute) unmute.style.display = 'none';
+
+      const heroBg = document.getElementById('hero-bg');
+      const heroContent = document.querySelector('.hero-content');
+      const heroOverlay = document.querySelector('.hero-overlay');
+      if (heroBg) heroBg.classList.remove('faded');
+      if (heroOverlay) heroOverlay.classList.remove('faded');
+      if (heroContent) heroContent.classList.remove('hero-faded');
+
+      const chat = document.getElementById('live-chat');
+      const chatFrame = document.getElementById('live-chat-iframe');
+      if (chat) {
+        chat.classList.remove('visible');
+        chat.style.display = 'none';
+      }
+      if (chatFrame) chatFrame.src = '';
+
+      if (window.resumeHeroCarousel) window.resumeHeroCarousel();
     }
 
     function showLiveChat(videoId) {
@@ -3573,21 +3618,29 @@
         if (window.stopHeroCarousel) window.stopHeroCarousel();
         setLiveBadge({ mode: 'live', url: data.url });
 
-        // Turn the hero background into the live stream, muted, after 5s
+        // Replace the hero photo with the live stream as soon as we know it is on air
         const videoId = extractYouTubeId(data.url);
         if (videoId) {
-          setTimeout(() => startHeroLiveVideo(videoId), 5000);
+          startHeroLiveVideo(videoId);
           showLiveChat(videoId);
         }
         return;
       }
 
+      if (activeLiveVideoId) stopHeroLiveVideo();
       hideLiveBadge();
 
       // Not live — check for a best-effort "going live" / scheduled stream
       fetchJSON('/api/upcoming')
         .then(upData => { if (upData && upData.upcoming) showUpcomingBadge(upData.upcoming); })
         .catch(() => {});
+    }
+
+    function refreshLiveStatus() {
+      return fetchJSON('/api/live')
+        .then(handleLiveStatus)
+        .catch(() => fetchJSON('https://somos-reino-api.vercel.app/api/live').then(handleLiveStatus))
+        .catch(() => { hideLiveBadge(); });
     }
 
     // Prefer this site's own /api/live (CDN-cached); fall back to the legacy
@@ -3608,13 +3661,11 @@
         });
         return;
       }
-      fetchJSON('/api/live')
-        .then(handleLiveStatus)
-        .catch(() => {
-          fetchJSON('https://somos-reino-api.vercel.app/api/live')
-            .then(handleLiveStatus)
-            .catch(() => { hideLiveBadge(); });
-        });
+      refreshLiveStatus();
+      // Keep watching so a visitor already on the page sees the hero change
+      // when the channel goes live, and gets the photo back when it ends.
+      const poll = setInterval(refreshLiveStatus, 60000);
+      if (poll && typeof poll.unref === 'function') poll.unref();
     })();
 
     // ── VIDEO MODAL (inline sermon playback) ──

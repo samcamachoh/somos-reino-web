@@ -84,6 +84,8 @@ function setup(opts = {}) {
     AbortController,
     setTimeout,
     clearTimeout,
+    setInterval,
+    clearInterval,
     requestAnimationFrame() {},
     fetch: async (url) => {
       requests.push(String(url));
@@ -155,6 +157,7 @@ test('live badge shows EN VIVO and links to the stream when /api/live reports li
   assert.equal(label.textContent, 'En vivo');
   assert.equal(label.dataset.en, 'Live');
   assert.ok(!badge.classList.contains('is-soon'));
+  assert.equal(elements.get('youtube-api').src, 'https://www.youtube.com/iframe_api');
 });
 
 test('going-live uses the same pill with Pronto / Soon from /api/upcoming', async () => {
